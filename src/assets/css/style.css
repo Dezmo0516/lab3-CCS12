@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fa; color: #1b2430; }
+.navbar { background: #10243e; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+.navbar a { color: #fff; text-decoration: none; margin-left: 16px; }
+.navbar .brand { font-weight: bold; margin-left: 0; font-size: 18px; }
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px; border: 1px solid #d8e4f0; text-align: left; }
+th { background: #10243e; color: #fff; }
+.btn { display: inline-block; background: #1fa99a; color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; text-decoration: none; cursor: pointer; }
+.search { display: flex; gap: 8px; margin-bottom: 16px; }
+.search input { flex: 1; padding: 8px; }
+form label { display: block; margin-bottom: 12px; }
+form input { display: block; width: 100%; padding: 8px; margin-top: 4px; }
+.footer { text-align: center; padding: 16px; color: #6b7a8c; font-size: 13px; }
