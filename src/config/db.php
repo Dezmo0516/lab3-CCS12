@@ -1,6 +1,23 @@
-<?php
-$conn = new mysqli("db", "root", "root", "bookdb");
-if ($conn->connect_error) {
-    die("Database connection failed: " . $conn->connect_error);
+﻿<?php
+declare(strict_types=1);
+
+$host = getenv('DB_HOST') ?: 'db';
+$port = getenv('DB_PORT') ?: '3306';
+$dbName = getenv('DB_NAME') ?: 'book_management';
+$user = getenv('DB_USER') ?: 'book_user';
+$pass = getenv('DB_PASS') ?: '';
+
+$dsn = "mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
+
+$options = [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (PDOException $e) {
+    http_response_code(500);
+    exit('Database connection failed.');
 }
-$conn->set_charset("utf8mb4");
