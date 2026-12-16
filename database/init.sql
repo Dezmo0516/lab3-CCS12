@@ -24,9 +24,11 @@ INSERT INTO categories (name) VALUES
     ('Programming'),
     ('Databases'),
     ('Networking'),
-    ('Fiction')
+    ('Fiction'),
+    ('Software Engineering')
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 INSERT INTO books (title, author, isbn, category_id, year_published, quantity) VALUES
     ('Clean Code', 'Robert C. Martin', '9780132350884', 1, 2008, 4),
-    ('Database System Concepts', 'Abraham Silberschatz', '9780078022159', 2, 2019, 3);
+    ('Database System Concepts', 'Abraham Silberschatz', '9780078022159', 2, 2019, 3),
+    ('The Pragmatic Programmer', 'Andrew Hunt', '9780135957059', 5, 2019, 5);
