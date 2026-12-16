@@ -7,7 +7,8 @@ $message = '';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim((string)($_POST['name'] ?? ''));
+    $rawName = trim((string)($_POST['name'] ?? ''));
+    $name = preg_replace('/\s+/', ' ', $rawName) ?? $rawName;
 
     if ($name === '') {
         $error = 'Category name is required.';
