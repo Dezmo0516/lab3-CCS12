@@ -32,6 +32,7 @@ $pageTitle = 'Add Book';
 include __DIR__ . '/../includes/header.php';
 ?>
 <h1>Add a Book</h1>
-<?php foreach ($errors as $err): ?><p class="error"><?= e($err) ?></p><?php endforeach; ?>
+<p class="lede">Fill in the details below to add a book to the catalog.</p>
+<?php foreach ($errors as $err): ?><p class="notice error"><?= e($err) ?></p><?php endforeach; ?>
 <?php render_book_form($book, $categories, 'Save Book'); ?>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
