@@ -27,53 +27,63 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $books = $stmt->fetchAll();
 $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll();
+$filtered = ($search !== '' || ctype_digit($categoryFilter));
 
-$pageTitle = 'Books';
+$pageTitle = 'All books';
 include __DIR__ . '/../includes/header.php';
 ?>
-<h1>Books</h1>
-<?php if (isset($_GET['added'])): ?><p class="success">Book added successfully.</p><?php endif; ?>
-<?php if (isset($_GET['updated'])): ?><p class="success">Book updated successfully.</p><?php endif; ?>
-<?php if (isset($_GET['deleted'])): ?><p class="success">Book deleted.</p><?php endif; ?>
+<div class="page-head">
+  <div>
+    <h1>All books</h1>
+    <p class="lede"><?= count($books) ?> <?= count($books) === 1 ? 'book' : 'books' ?><?= $filtered ? ' match your search' : ' in the catalog' ?>.</p>
+  </div>
+  <a class="btn btn-brass" href="/books/add.php">Add a book</a>
+</div>
 
-<form method="get" class="search">
-  <input type="text" name="search" placeholder="Search by title or author" value="<?= e($search) ?>">
-  <select name="category">
+<?php if (isset($_GET['added'])): ?><p class="notice success">Book added.</p><?php endif; ?>
+<?php if (isset($_GET['updated'])): ?><p class="notice success">Book updated.</p><?php endif; ?>
+<?php if (isset($_GET['deleted'])): ?><p class="notice success">Book deleted.</p><?php endif; ?>
+
+<form method="get" class="toolbar">
+  <input type="text" name="search" placeholder="Search by title or author" value="<?= e($search) ?>" aria-label="Search by title or author">
+  <select name="category" aria-label="Filter by category">
     <option value="">All categories</option>
     <?php foreach ($categories as $c): ?>
       <option value="<?= (int)$c['id'] ?>" <?= $categoryFilter === (string)$c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
     <?php endforeach; ?>
   </select>
   <button class="btn" type="submit">Search</button>
-  <a class="btn" href="/books/list.php">Reset</a>
-  <a class="btn" href="/books/add.php">+ Add Book</a>
+  <?php if ($filtered): ?><a class="btn btn-ghost" href="/books/list.php">Clear</a><?php endif; ?>
 </form>
 
-<table>
-  <thead>
-    <tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Year</th><th>Qty</th><th>Actions</th></tr>
-  </thead>
-  <tbody>
-  <?php if (!$books): ?>
-    <tr><td colspan="8">No books found.</td></tr>
-  <?php else: foreach ($books as $b): ?>
-    <tr>
-      <td><?= (int)$b['id'] ?></td>
-      <td><?= e($b['title']) ?></td>
-      <td><?= e($b['author']) ?></td>
-      <td><?= e($b['isbn']) ?></td>
-      <td><?= e($b['category_name'] ?? '-') ?></td>
-      <td><?= e($b['year_published']) ?></td>
-      <td><?= (int)$b['quantity'] ?></td>
-      <td class="actions">
-        <a href="/books/edit.php?id=<?= (int)$b['id'] ?>">Edit</a>
-        <form method="post" action="/books/delete.php" onsubmit="return confirm('Delete this book?');">
-          <input type="hidden" name="id" value="<?= (int)$b['id'] ?>">
-          <button type="submit" class="link-btn">Delete</button>
-        </form>
-      </td>
-    </tr>
-  <?php endforeach; endif; ?>
-  </tbody>
-</table>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th class="num">Year</th><th class="num">Qty</th><th></th></tr>
+    </thead>
+    <tbody>
+    <?php if (!$books): ?>
+      <tr><td colspan="7" class="empty">
+        <?= $filtered ? 'No books match your search. Try a different title, author or category.' : 'No books yet. <a href="/books/add.php">Add your first book.</a>' ?>
+      </td></tr>
+    <?php else: foreach ($books as $b): ?>
+      <tr>
+        <td class="book-title"><?= e($b['title']) ?></td>
+        <td><?= e($b['author']) ?></td>
+        <td class="muted"><?= e($b['isbn']) ?></td>
+        <td><span class="tag"><?= e($b['category_name'] ?? 'None') ?></span></td>
+        <td class="num"><?= e($b['year_published']) ?></td>
+        <td class="num <?= (int)$b['quantity'] <= 1 ? 'stock-low' : '' ?>"><?= (int)$b['quantity'] ?></td>
+        <td class="actions">
+          <a href="/books/edit.php?id=<?= (int)$b['id'] ?>">Edit</a>
+          <form method="post" action="/books/delete.php" onsubmit="return confirm('Delete this book?');">
+            <input type="hidden" name="id" value="<?= (int)$b['id'] ?>">
+            <button type="submit" class="link-btn">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <?php endforeach; endif; ?>
+    </tbody>
+  </table>
+</div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

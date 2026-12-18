@@ -40,6 +40,7 @@ $pageTitle = 'Edit Book';
 include __DIR__ . '/../includes/header.php';
 ?>
 <h1>Edit Book</h1>
-<?php foreach ($errors as $err): ?><p class="error"><?= e($err) ?></p><?php endforeach; ?>
+<p class="lede">Update the details of this book.</p>
+<?php foreach ($errors as $err): ?><p class="notice error"><?= e($err) ?></p><?php endforeach; ?>
 <?php render_book_form($book, $categories, 'Update Book'); ?>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
